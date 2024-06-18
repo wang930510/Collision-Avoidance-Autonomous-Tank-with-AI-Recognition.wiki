@@ -84,11 +84,15 @@ APP 提供了兩個 Channel 與四個 Channel 控制的版本，分別可以控�
 > `int distance = sensor.readRangeContinuousMillimeters();`<br>
 > `Serial.print(distance/10);`<br>
 > `Serial.println(" cm");`<br>
-
+>`if((distance/10)<30){` <br>
+>    `backward();`<br>
+>    `delay(50);`<br>
+>    `BrakeAll();`<br>
+>    `}`<br>
 -------------------------------------------------------
 # 遙控觸發AI鏡頭辨識
 
->### 我們使用的VLM的AI模型是AmebaPro2_Whisper_LlavaNext_server。<br>
+>_**我們使用的VLM的AI模型是AmebaPro2_Whisper_LlavaNext_server。**_<br>
 
 >在本專題中，我們實現了遠端控制與AI辨識功能。該系統能夠在程式碼中預先設定要詢問的問題。例如，在本次專題中，我們選擇執行「what do you see,give answer in a few words.」的指令。後端伺服器接收到鏡頭的資訊後，由AI進行分析並給出回答。
 
@@ -106,3 +110,14 @@ APP 提供了兩個 Channel 與四個 Channel 控制的版本，分別可以控�
 4.在V7RC上連接藍牙，利用V7RC-app控制面板滑動右側搖桿(value3)觸發 <br>
 5.詢問'what do you see,give answer in a few words.'鏡頭將會拍攝畫面 <br>
 6.回答會回傳至serial monitor，伺服器端議會接收到回答的答案及拍攝之圖片 <br>
+----------------------------------------------------------------------
+>`if ((abs(bleReciveData[value3].ReciveValue) - 1500) > 100) {`<br>
+>        `Serial.println("nice");`<br>
+>        `buttonPressedFor2Seconds = true};`<br>
+>    `else{`<br>
+>          `buttonPressedFor2Seconds = false};`<br>
+
+
+這段程式碼原本是用來檢測按鈕是否被按下長達兩秒，並根據這個檢測結果執行不同的操作。然而，經過修改後，現在改為根據 value3 對應的值來決定是否進行特定操作。<br>
+具體來說，這段程式碼會讀取 bleReciveData 陣列中索引為 value3 的 ReciveValue 值，並計算該值的絕對值減去 1500。如果結果大於 100，也就是手機遙控的右邊搖桿有做變化，則程式會輸出 "nice"，這個nice只是方便我們確認是否有執行近來這段，並將 buttonPressedFor2Seconds 變數設置為 true，也就是執行拍照並進行AI辨識的功能；否則，將 buttonPressedFor2Seconds 設置為 false。<br>
+**這種改變使得程式的條件判斷不再依賴按鈕的實際按下時間，而是可以遠端無線的方式改變 value3 的值來進行判斷**，從而實現了無線啟動AI辨識的功能，更靈活的觸發條件設定。<br>
