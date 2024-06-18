@@ -1,4 +1,4 @@
-# 馬達藍芽遙控
+# 馬達藍牙遙控
 > ### **`BLE-V7RC APP`**
 APP 提供了兩個 Channel 與四個 Channel 控制的版本，分別可以控制兩個伺服馬達或是四個伺服馬達。
 可相容於大部分的遙控車。您可以透過設定校正油門與方向的伺服馬達設定
@@ -88,5 +88,21 @@ APP 提供了兩個 Channel 與四個 Channel 控制的版本，分別可以控�
 -------------------------------------------------------
 # 遙控觸發AI鏡頭辨識
 
->我們使用的VLM的AI模型是AmebaPro2_Whisper_LlavaNext_server.py。在本專題中，我們實現了遠端控制與AI辨識功能。該系統能夠在程式碼中預先設定要詢問的問題。例如，在本次作業中，我們選擇執行「what do you see,give answer in a few words.」的指令。後端電腦接收到鏡頭的資訊後，由AI進行分析並給出回答。
-原本的範例程式碼需要按住按鈕兩秒鐘來觸發AI辨識功能，且連結方式是有線的。我們對此進行了改進，實現了無線啟動功能。具體來說，我們將按鈕啟動改為通過V7RC應用程式上的Value3來啟動，從而達到遠端控制的效果。這樣的改進不僅提升了操作的便利性，也使得系統更加靈活和高效。
+>### 我們使用的VLM的AI模型是AmebaPro2_Whisper_LlavaNext_server。<br>
+
+>在本專題中，我們實現了遠端控制與AI辨識功能。該系統能夠在程式碼中預先設定要詢問的問題。例如，在本次專題中，我們選擇執行「what do you see,give answer in a few words.」的指令。後端伺服器接收到鏡頭的資訊後，由AI進行分析並給出回答。
+
+>原本的範例程式碼需要按住按鈕兩秒鐘來觸發AI辨識功能，且連結方式是有線的。我們對此進行了改進，實現了無線啟動功能。<br>
+
+>具體來說，我們將按鈕啟動改為通過V7RC應用程式上的Value3來啟動，從而達到遠端控制的效果。這樣的改進不僅提升了操作的便利性，也使得系統更加靈活和高效。
+
+### **使用example**
+
+[HTTP_Post_TextImage](https://github.com/rkuo2000/Arduino/blob/master/examples/AMB82-MINI/HTTP_Post_TextImage/HTTP_Post_TextImage.ino)
+>步驟:<br>
+1.在ssid[]加入自己的wifi網路ssid，在pass[]中加入自己網路的密碼<br>
+2.在server[]中加入伺服器網址<br>
+3.上傳到ameba，等待開發板連接到 Wi-Fi 網路。<br>
+4.在V7RC上連接藍牙，利用V7RC-app控制面板滑動右側搖桿(value3)觸發 <br>
+5.詢問'what do you see,give answer in a few words.'鏡頭將會拍攝畫面 <br>
+6.回答會回傳至serial monitor，伺服器端議會接收到回答的答案及拍攝之圖片 <br>
