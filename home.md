@@ -7,3 +7,5 @@ _**01153044黃培峯<br>
 2. [Element Introduction](https://github.com/wang930510/Collision-Avoidance-Autonomous-Tank-with-AI-Recognition/wiki/2.Element-Introduction)<br>
 3. [Product Features](https://github.com/wang930510/Collision-Avoidance-Autonomous-Tank-with-AI-Recognition/wiki/3.Product-Features)<br>
 4. [system Block Diagram](https://github.com/wang930510/Collision-Avoidance-Autonomous-Tank-with-AI-Recognition/wiki/4.System-Block-Diagram)
+5.demo <br>
+6.code <br>
